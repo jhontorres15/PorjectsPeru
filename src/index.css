@@ -1,0 +1,363 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Ethnocentric Rg";
+  src:
+    local("Ethnocentric Rg"),
+    local("Ethnocentric Regular"),
+    url("/fonts/ethnocentric-rg.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-brand-crimson: #CE2745;
+  --color-brand-crimson-dark: #A91D37;
+  --color-brand-navy: #0C172D;
+  --color-brand-navy-mid: #132240;
+  --color-brand-navy-soft: #1B2E52;
+  --color-brand-white: #FFFFFF;
+  --color-brand-surface: #F4F6F9;
+  --color-brand-border: #E2E6EE;
+  --color-brand-muted: #526078;
+
+  --font-wordmark: "Ethnocentric Rg", "Michroma", "Archivo", sans-serif;
+  --font-display: "Archivo", "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--color-brand-white);
+    color: var(--color-brand-navy);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-crimson);
+    outline-offset: 3px;
+  }
+
+  section[id] {
+    scroll-margin-top: 64px;
+  }
+
+  @media (min-width: 768px) {
+    section[id] {
+      scroll-margin-top: 72px;
+    }
+  }
+}
+
+.font-wordmark {
+  font-family: "Ethnocentric Rg", "Michroma", "Archivo", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Blueprint background grids */
+.bg-blueprint-light {
+  background-image:
+    linear-gradient(to right, rgba(12, 23, 45, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 23, 45, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.bg-blueprint-fine {
+  background-image:
+    linear-gradient(to right, rgba(12, 23, 45, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 23, 45, 0.038) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Scroll reveal animations (compositor-only) */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 75ms; }
+.reveal-delay-2 { transition-delay: 150ms; }
+.reveal-delay-3 { transition-delay: 225ms; }
+.reveal-delay-4 { transition-delay: 300ms; }
+
+/* Keyframe animations */
+@keyframes drawStroke {
+  from {
+    stroke-dashoffset: var(--dash-len, 600);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes floatSubtle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scanBeamLight {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  82% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(520%);
+    opacity: 0;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.42;
+  }
+  75% {
+    transform: scale(1.07);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.07);
+    opacity: 0;
+  }
+}
+
+@keyframes craneSwing {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(20px);
+  }
+}
+
+@keyframes fadeInPanel {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slowRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tabProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-draw {
+  stroke-dasharray: var(--dash-len, 600);
+  stroke-dashoffset: var(--dash-len, 600);
+  animation: drawStroke 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-float-subtle {
+  animation: floatSubtle 6.5s ease-in-out infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.animate-scan-beam {
+  animation: scanBeamLight 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 3.8s ease-out infinite;
+}
+
+.animate-crane-trolley {
+  animation: craneSwing 8.5s ease-in-out infinite;
+}
+
+.animate-panel-in {
+  animation: fadeInPanel 0.34s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-slow-spin {
+  animation: slowRotate 48s linear infinite;
+}
+
+.animate-tab-progress-10 {
+  animation: tabProgress 10s linear forwards;
+}
+
+.animate-tab-progress-20 {
+  animation: tabProgress 20s linear forwards;
+}
+
+/* Blueprint card SVG hover response */
+.specialty-card {
+  transition:
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease;
+}
+
+.specialty-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px -22px rgba(12, 23, 45, 0.24);
+}
+
+.specialty-card .blueprint-accent {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+}
+
+.specialty-card:hover .blueprint-accent {
+  transform: translateY(-5px);
+}
+
+/* Smooth photo zoom inside interactive cards */
+.photo-frame img {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+}
+
+.group:hover .photo-frame img,
+.photo-frame:hover img {
+  transform: scale(1.055);
+}
+
+/* Subtle diagonal sheen sweep on primary CTAs */
+.btn-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-sweep:hover::before {
+  transform: translateX(120%);
+}
+
+/* Nav link underline animation */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  background-color: var(--color-brand-crimson);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-draw,
+  .animate-float-subtle,
+  .animate-marquee,
+  .animate-scan-beam,
+  .animate-pulse-ring,
+  .animate-crane-trolley,
+  .animate-panel-in,
+  .animate-slow-spin,
+  .animate-tab-progress-10,
+  .animate-tab-progress-20 {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

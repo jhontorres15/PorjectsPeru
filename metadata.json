@@ -1,0 +1,6 @@
+{
+  "name": "Projects Perú — Ingeniería y Construcción",
+  "description": "Sitio web corporativo de Projects Perú: proyectos de saneamiento, salud y medio ambiente, desarrollo urbano, edificaciones, vías e hidráulica.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

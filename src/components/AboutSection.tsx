@@ -67,7 +67,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
           <div className="lg:col-span-6 flex flex-col">
             <div className="photo-frame relative w-full aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[380px] rounded-sm overflow-hidden border border-[#DCE2EC] bg-[#E8ECF2]">
               <SmartImage
-                src="/src/assets/images/sector_edificaciones_1798609565904.jpg"
+                src="./src/assets/images/sector_edificaciones_1798609565904.jpg"
                 alt="Equipo técnico de ingeniería revisando planos frente a obra"
                 eager
                 className="w-full h-full object-cover object-center"

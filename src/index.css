@@ -5,7 +5,7 @@
   src:
     local("Ethnocentric Rg"),
     local("Ethnocentric Regular"),
-    url("/fonts/ethnocentric-rg.woff") format("woff");
+    url("./assets/fonts/ethnocentric-rg.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
